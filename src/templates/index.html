@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+    <title>Bar Taplist</title>
+    <link rel="stylesheet" href="/static/styles/main.css">
+</head>
+<body>
+    <table class="taplist-table">
+        <tr>
+            <th></th>
+            <th>Beer</th>
+            <th>ABV / IBU</th>
+        </tr>
+        {% for beer in taplist %}
+        <tr>
+            <td class="beer-glass-cell">{{ beer_glass_svg|safe }}</td>
+            <td>
+                <div class="beer-name">{{ beer.name }}</div>
+                <div class="beer-desc">{{ beer.description }}</div>
+            </td>
+            <td class="abv-ibu">
+                <div>ABV: {{ beer.abv }}</div>
+                <div>IBU: {{ beer.ibu }}</div>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div class="page-views">
+        Page views: {{ view_count }}
+    </div>
+</body>
+</html>

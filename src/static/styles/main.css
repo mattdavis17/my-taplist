@@ -1,0 +1,44 @@
+body {
+    background: url('/static/images/hops.avif'), url('/static/images/ipa.jpeg');
+    background-size: cover, contain;
+    background-repeat: no-repeat, no-repeat;
+    background-position: center, right;
+    font-family: Arial, sans-serif;
+}
+.taplist-table {
+    margin: 60px auto;
+    background: rgba(255,255,255,0.5);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.taplist-table th, .taplist-table td {
+    padding: 18px 24px;
+    text-align: left;
+}
+.beer-glass-cell {
+    vertical-align: middle;
+}
+.beer-name {
+    font-size: 1.3em;
+    font-weight: bold;
+}
+.beer-desc {
+    font-size: 1em;
+    color: #171717;
+}
+.abv-ibu {
+    font-size: 1em;
+    color: #171717;
+}
+.page-views{
+    font-size: 0.9em;
+    color: #0f0f0f;
+    text-align: center;
+    font-weight: bold;
+    display: inline-block;
+    background: rgba(255,255,255,0.5);
+    border-radius: 6px;
+    padding: 2px 8px;
+}
