@@ -7,4 +7,5 @@ requires-python = ">=3.11"
 dependencies = [
     "Flask",
     "redis>=6.4.0",
+    "streamlit>=1.49.1",
 ]

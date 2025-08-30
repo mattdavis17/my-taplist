@@ -1,42 +1,35 @@
-from flask import Flask, render_template, send_from_directory
-from utilities.utils import load_taplist, get_hit_count
-import os 
 
-app = Flask(__name__)
+# Streamlit version
+import streamlit as st
+import json
+import os
 
+# Load taplist data
+TAPLIST_PATH = os.path.join(os.path.dirname(__file__), "taplists/taplist.json")
+with open(TAPLIST_PATH, "r") as f:
+    taplist = json.load(f)
 
-# Sample taplist data
-taplist = load_taplist("src/taplists/taplist.json")
+st.set_page_config(page_title="Beers On Tap", layout="wide")
+st.title("Beers On Tap")
 
+# Table header
+cols = st.columns([1, 3, 2])
+cols[0].markdown("** **")
+cols[1].markdown("**Name & Description**")
+cols[2].markdown("**ABV & IBU**")
 
-# Simple SVGs for beer glass and hops
-beer_glass_svg = '''
-<svg width="40" height="60" viewBox="0 0 40 60">
-  <rect x="10" y="10" width="20" height="40" rx="8" fill="#f9d776" stroke="#c2a04a" stroke-width="2"/>
-  <ellipse cx="20" cy="10" rx="10" ry="6" fill="#fffbe6"/>
-</svg>
-'''
-
-hops_svg = '''
-<svg width="40" height="40" viewBox="0 0 40 40">
-  <ellipse cx="20" cy="20" rx="12" ry="18" fill="#7fc97f" stroke="#4e7d4e" stroke-width="2"/>
-  <ellipse cx="20" cy="12" rx="8" ry="6" fill="#a2d49d"/>
-</svg>
-'''
-
-@app.route('/favicon.ico') 
-def favicon(): 
-    return send_from_directory(os.path.join(app.root_path, 'static/images'), 'favicon.ico', mimetype='image/vnd.microsoft.icon')
-
-@app.route("/")
-def taplist_page():
-    return render_template(
-        "index.html",
-        taplist=taplist,
-        beer_glass_svg=beer_glass_svg,
-        hops_svg=hops_svg,
-        view_count=get_hit_count()
-    )
-
-if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+for idx, beer in enumerate(taplist, start=1):
+    cols = st.columns([1, 3, 2])
+    # Column 1: Beer glass SVG with row number
+    glass_svg = f'''
+    <svg width="50" height="70" viewBox="0 0 50 70">
+      <rect x="15" y="15" width="20" height="40" rx="8" fill="#f9d776" stroke="#c2a04a" stroke-width="2"/>
+      <ellipse cx="25" cy="15" rx="10" ry="6" fill="#fffbe6"/>
+      <text x="25" y="40" text-anchor="middle" font-size="18" fill="#333">{idx}</text>
+    </svg>
+    '''
+    cols[0].markdown(f'<div style="text-align:center">{glass_svg}</div>', unsafe_allow_html=True)
+    # Column 2: Name and description
+    cols[1].markdown(f"**{beer['name']}**<br><span style='color:#444'>{beer['description']}</span>", unsafe_allow_html=True)
+    # Column 3: ABV and IBU
+    cols[2].markdown(f"<span style='font-size:1.2em;font-weight:bold'>{beer['abv']}</span> ABV<br><span style='color:#888'>IBU: {beer['ibu']}</span>", unsafe_allow_html=True)

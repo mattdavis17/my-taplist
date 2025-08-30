@@ -2,4 +2,4 @@
 
 set -e
 
-uv run flask --app /app/src/app.py run --host=0.0.0.0 --port=5000 
+uv run streamlit run /app/src/app.py --server.address=0.0.0.0 --server.port=5000
